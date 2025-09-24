@@ -11,7 +11,7 @@ function Auth() {
     isPending: isSendingOtp,
     mutateAsync,
     error,
-    data,
+    data: otpResponse,
   } = useMutation({
     mutationFn: getOtp,
   });
@@ -43,6 +43,7 @@ function Auth() {
             phoneNumber={phoneNumber}
             onBack={() => setStep(1)}
             onResendOtp={sendOtpHandler}
+            otpResponse={otpResponse}
           />
         );
 

@@ -4,8 +4,9 @@ import OTPInput from "react-otp-input";
 import { checkOtp } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { HiArrowRight } from "react-icons/hi";
+import { CiEdit } from "react-icons/ci";
 
-function CheckOtpForm({ phoneNumber, onBack,onResendOtp }) {
+function CheckOtpForm({ phoneNumber, onBack, onResendOtp, otpResponse }) {
   const [otp, setOtp] = useState("");
   const [time, setTime] = useState(90);
   const navigate = useNavigate();
@@ -36,6 +37,14 @@ function CheckOtpForm({ phoneNumber, onBack,onResendOtp }) {
       <button onClick={onBack}>
         <HiArrowRight />
       </button>
+      {otpResponse && (
+        <p>
+          {otpResponse?.message}{" "}
+          <button onClick={onBack}>
+            <CiEdit />
+          </button>
+        </p>
+      )}
       <div className="mb-4">
         {time > 0 ? (
           <p>ثانیه تا ارسال مجدد کد{time}</p>
