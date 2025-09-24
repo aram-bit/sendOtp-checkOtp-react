@@ -3,14 +3,22 @@ import SendOtpForm from "../features/authentication/SendOtpForm";
 import CheckOtpForm from "../features/authentication/CheckOtpForm";
 
 function Auth() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState();
   const [phoneNumber, setPhoneNumber] = useState("");
   const renderStep = () => {
     switch (step) {
       case 1:
-        return <SendOtpForm setStep={setStep} phoneNumber={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} />;
+        return (
+          <SendOtpForm
+            setStep={setStep}
+            phoneNumber={phoneNumber}
+            onChange={(e) => setPhoneNumber(e.target.value)}
+          />
+        );
       case 2:
-        return <CheckOtpForm phoneNumber={phoneNumber}/>;
+        return (
+          <CheckOtpForm phoneNumber={phoneNumber} onBack={() => setStep(1)} />
+        );
 
       default:
         return null;
