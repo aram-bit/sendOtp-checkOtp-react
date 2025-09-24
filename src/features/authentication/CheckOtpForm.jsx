@@ -1,12 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import OTPInput from "react-otp-input";
 import { checkOtp } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { HiArrowRight } from "react-icons/hi";
 
-function CheckOtpForm({ phoneNumber ,onBack}) {
+function CheckOtpForm({ phoneNumber, onBack,onResendOtp }) {
   const [otp, setOtp] = useState("");
+  const [time, setTime] = useState(90);
   const navigate = useNavigate();
   const { data, error, isPending, mutateAsync } = useMutation({
     mutationFn: checkOtp,
@@ -24,11 +25,24 @@ function CheckOtpForm({ phoneNumber ,onBack}) {
       console.log(error);
     }
   };
+  useEffect(() => {
+    const timer = time > 0 && setInterval(() => setTime((t) => t - 1), 1000);
+    return () => {
+      if (timer) clearInterval(timer);
+    };
+  }, [time]);
   return (
     <div>
       <button onClick={onBack}>
         <HiArrowRight />
       </button>
+      <div className="mb-4">
+        {time > 0 ? (
+          <p>ثانیه تا ارسال مجدد کد{time}</p>
+        ) : (
+          <button onClick={onResendOtp}>ارسال مجدد کد تایید</button>
+        )}
+      </div>
       <form className="space-y-10" onSubmit={checkOtpHandler}>
         <p className="font-bold text-secondary-800">کد تایید را وارد کنید</p>
         <OTPInput
