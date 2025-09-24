@@ -27,9 +27,15 @@ function SendOtpForm({ setStep }) {
           value={phoneNumber}
           onChange={(e) => setPhoneNumber(e.target.value)}
         />
-        <button className="btn btn--primary w-full" type="submit">
-          ارسال کد تایید
-        </button>
+        <div>
+          {isPending ? (
+            <button className="btn btn--primary w-full" type="submit">
+              ارسال کد تایید
+            </button>
+          ) : (
+            <p>... is loadinh</p>
+          )}
+        </div>
       </form>
     </div>
   );
