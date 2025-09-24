@@ -3,8 +3,7 @@ import TextField from "../../ui/TextField";
 import { useMutation } from "@tanstack/react-query";
 import { getOtp } from "../../services/authService";
 
-function SendOtpForm({ setStep }) {
-  const [phoneNumber, setPhoneNumber] = useState("");
+function SendOtpForm({ setStep,phoneNumber,onChange }) {
   const { isPending, mutateAsync, error, data } = useMutation({
     mutationFn: getOtp,
   });
@@ -25,7 +24,7 @@ function SendOtpForm({ setStep }) {
           label="  شماره موبایل"
           name="phonenumber"
           value={phoneNumber}
-          onChange={(e) => setPhoneNumber(e.target.value)}
+          onChange={onChange}
         />
         <div>
           {isPending ? (
@@ -33,7 +32,7 @@ function SendOtpForm({ setStep }) {
               ارسال کد تایید
             </button>
           ) : (
-            <p>... is loadinh</p>
+            <p>... is loading</p>
           )}
         </div>
       </form>

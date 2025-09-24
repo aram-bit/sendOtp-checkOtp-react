@@ -1,11 +1,31 @@
+import { useMutation } from "@tanstack/react-query";
 import React, { useState } from "react";
 import OTPInput from "react-otp-input";
+import { checkOtp } from "../../services/authService";
+import { useNavigate } from "react-router-dom";
 
-function CheckOtpForm() {
+function CheckOtpForm({ phoneNumber }) {
   const [otp, setOtp] = useState("");
+  const navigate = useNavigate();
+  const { data, error, isPending, mutateAsync } = useMutation({
+    mutationFn: checkOtp,
+  });
+  const checkOtpHandler = async (e) => {
+    e.preventDefault();
+    try {
+      const { user } = await mutateAsync({ phoneNumber, otp });
+      if (user.isActive) {
+        // push to pannel based on role
+      } else {
+        navigate("/complete-profile");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div>
-      <form className="space-y-10">
+      <form className="space-y-10" onSubmit={checkOtpHandler}>
         <p className="font-bold text-secondary-800">کد تایید را وارد کنید</p>
         <OTPInput
           value={otp}
@@ -21,7 +41,10 @@ function CheckOtpForm() {
             borderRadius: "0.5rem",
           }}
         />
-        <button className="btn btn--primary w-full"> تایید</button>
+        <button className="btn btn--primary w-full" type="submit">
+          {" "}
+          تایید
+        </button>
       </form>
     </div>
   );
